@@ -1,56 +1,113 @@
-# Welcome to your Expo app 👋
+# React Native Notes Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform notes application built with Expo and React Native. It includes account authentication, category-based note organization, search and sorting, profile management, and local persistent storage.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Create, edit, and delete notes
+- Organize notes with Work, Study, and Personal categories
+- Search notes by title, category, or body
+- Sort notes by ascending or descending date
+- Register, sign in, sign out, and restore sessions
+- Update profile names and passwords
+- Persistent local storage with AsyncStorage
+- Separate notebooks and accounts on the same device
+- Responsive support for Android, iOS, and web
+
+## Technology
+
+- Expo SDK 58
+- Expo Router
+- React 19
+- React Native 0.88
+- TypeScript
+- React Native AsyncStorage
+- Noble hashes PBKDF2
+- Expo Crypto
+
+## Project Structure
+
+```text
+src/
+  app/              Expo Router screens and layouts
+  components/       Reusable interface components
+  constants/        Themes and application constants
+  context/          Authentication provider
+  hooks/            Theme and color scheme hooks
+  screens/          Authentication, notes, and profile screens
+  services/         Authentication, storage, and note services
+  types/            Shared TypeScript types
+  utils/            Validation, search, and sorting helpers
+assets/             Application icons and images
+```
+
+## Prerequisites
+
+- Node.js 20 or newer
+- npm
+- One of the following for device testing:
+  - Expo Go
+  - Android Studio with an Android emulator
+  - Xcode with an iOS simulator on macOS
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Boipelo-85/React-Native-Notes-Application.git
+   cd React-Native-Notes-Application
+   ```
+
+2. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+3. Start Expo:
 
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+4. Open the app using one of the options shown in the Expo terminal:
+   - Scan the QR code with Expo Go
+   - Press `a` to open Android
+   - Press `i` to open iOS
+   - Press `w` to open the web app
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Available Commands
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Command           | Description                       |
+| ----------------- | --------------------------------- |
+| `npm start`       | Start the Expo development server |
+| `npm run android` | Start Expo and open Android       |
+| `npm run ios`     | Start Expo and open iOS           |
+| `npm run web`     | Start Expo and open the web app   |
+| `npm run lint`    | Run Expo ESLint checks            |
 
-## Get a fresh project
+## Storage and Security
 
-When you're ready, run:
+The application stores accounts, sessions, and notes locally on the device using AsyncStorage.
+
+- Passwords are verified with a salted PBKDF2-SHA256 verifier.
+- Accounts and notebooks are isolated by normalized email address.
+- This project is intended as a local application prototype. It does not provide server-side authentication, remote synchronization, or encrypted note storage.
+- Clearing app data removes accounts, notes, and saved sessions.
+
+## Development
+
+Run the lint checker before submitting changes:
 
 ```bash
-npm run reset-project
+npm run lint
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Routes are managed through Expo Router in `src/app`. Reusable application logic is kept outside the route files in `src/services`, `src/context`, `src/components`, and `src/utils`.
 
-### Other setup steps
+## Author
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Name:** Boipelo Harry Motileng
+- **GitHub:** [github.com/boipelo](https://github.com/Boipelo-85)
+- **LinkedIn:** [linkedin.com/in/boipelo](https://www.linkedin.com/in/boipelo-motileng)
